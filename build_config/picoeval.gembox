@@ -1,0 +1,39 @@
+# The gems that the picoeval binary holds besides the VM and the command.
+MRuby::GemBox.new do |conf|
+  # The compiler, so that the command compiles Ruby source when it runs.
+  conf.gem core: "mruby-compiler"
+
+  # The library that an expression can use, from the mruby that PicoRuby pins.
+  %w[
+    mruby-compar-ext
+    mruby-enum-ext
+    mruby-string-ext
+    mruby-numeric-ext
+    mruby-array-ext
+    mruby-hash-ext
+    mruby-range-ext
+    mruby-proc-ext
+    mruby-symbol-ext
+    mruby-object-ext
+    mruby-kernel-ext
+    mruby-class-ext
+    mruby-toplevel-ext
+    mruby-fiber
+    mruby-enumerator
+    mruby-enum-lazy
+    mruby-set
+    mruby-sprintf
+    mruby-struct
+    mruby-data
+    mruby-math
+    mruby-rational
+    mruby-complex
+    mruby-bigint
+    mruby-random
+    mruby-time
+    mruby-metaprog
+    mruby-method
+  ].each do |name|
+    conf.gem gemdir: "#{MRUBY_ROOT}/mrbgems/picoruby-mruby/lib/mruby/mrbgems/#{name}"
+  end
+end

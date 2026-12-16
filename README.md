@@ -38,7 +38,8 @@ $ build/host/bin/picoeval 1 + 1
 | `mrbgems/picoeval/mrbgem.rake` | The gem of the command. `spec.bins = %w[picoeval]` makes the build link `tools/picoeval/*.c` with the VM. |
 | `mrbgems/picoeval/mrblib/picoeval.rb` | The application, in Ruby. The build compiles it to bytecode and puts it in the binary. |
 | `mrbgems/picoeval/tools/picoeval/picoeval.c` | `main`: opens the VM and calls `Picoeval.run`. |
-| `build_config/picoeval.rb` | The build configuration: which VM and which gems go in the binary, and the cross build. |
+| `build_config/picoeval.rb` | The build configuration: the toolchain, the VM, and the cross build. |
+| `build_config/picoeval.gembox` | The gems that go in the binary besides the VM and the command. |
 | `lib/picoruby` | PicoRuby, as a git submodule. |
 
 ## Test
