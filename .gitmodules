@@ -1,0 +1,5 @@
+[submodule "lib/picoruby"]
+	path = lib/picoruby
+	url = https://github.com/picoruby/picoruby.git
+	shallow = true
+	ignore = dirty

@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+      - run: rake
+      - run: test/run.sh
+      - name: Describe the binary
+        run: |
+          ls -l build/host/bin/picoeval
+          file build/host/bin/picoeval
+          case $(uname -s) in
+            Darwin) otool -L build/host/bin/picoeval ;;
+            *) ldd build/host/bin/picoeval ;;
+          esac
+          build/host/bin/picoeval 1 + 1
+
+  cross:
+    name: aarch64-linux (cross build on ubuntu-latest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gcc-aarch64-linux-gnu libc6-dev-arm64-cross qemu-user
+      - run: rake aarch64-linux
+      - run: test/run.sh build/aarch64-linux/bin/picoeval
+        env:
+          RUNNER: qemu-aarch64 -L /usr/aarch64-linux-gnu
+      - run: file build/aarch64-linux/bin/picoeval

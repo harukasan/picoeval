@@ -1,0 +1,3 @@
+/build/
+*.rb.lock
+.DS_Store
